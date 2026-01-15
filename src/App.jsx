@@ -76,7 +76,8 @@ function AppRoutes() {
 /* ===================== ROOT ===================== */
 function App() {
   return (
-    <Router>
+    // ✅ THIS IS THE ONLY IMPORTANT CHANGE
+    <Router basename="/Revidaic">
       <AppRoutes />
     </Router>
   );

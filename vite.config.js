@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/Revidaic/", // MUST match GitHub repo name exactly
+  base: "/Revidaic.com/", // MUST match GitHub repo name exactly
 });
 
 

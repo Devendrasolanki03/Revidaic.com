@@ -77,7 +77,7 @@ function AppRoutes() {
 function App() {
   return (
     // ✅ THIS IS THE ONLY IMPORTANT CHANGE
-    <Router basename="/Revidaic">
+    <Router basename="/Revidaic.com">
       <AppRoutes />
     </Router>
   );

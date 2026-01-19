@@ -1,0 +1,75 @@
+/* ================================
+   HOME PAGE – CUSTOM ANIMATIONS
+   Works with Framer Motion + Tailwind
+================================ */
+
+/* ---------- FLOATING PRODUCT IMAGE ---------- */
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ---------- SMOOTH IMAGE ZOOM ON HOVER ---------- */
+.hover-zoom img {
+  transition: transform 0.6s ease, filter 0.6s ease;
+  will-change: transform;
+}
+
+.hover-zoom:hover img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.15));
+}
+
+/* ---------- PARALLAX BACKGROUND SUPPORT ---------- */
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+}
+
+/* ---------- GLASSMORPHISM CARDS ---------- */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 1rem;
+}
+
+/* ---------- PREMIUM FADE (OPTIONAL FALLBACK) ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.8s ease-out both;
+}
+
+/* ---------- SMOOTH SCROLL BEHAVIOR ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- PERFORMANCE OPTIMIZATION ---------- */
+img {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}

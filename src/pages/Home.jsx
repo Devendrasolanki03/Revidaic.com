@@ -13,6 +13,8 @@ import {
   Sun,
 } from "lucide-react";
 import "../styles/Home.css";
+// add a comment
+console.log("Updated");
 
 const fadeUp = {
   hidden: { opacity: 0, y: 50 },

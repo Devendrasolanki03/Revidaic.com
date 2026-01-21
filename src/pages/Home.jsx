@@ -49,7 +49,7 @@ const Home = () => {
         "Pure Himalayan Shilajit with 85+ trace minerals. Lab-tested for maximum potency and purity.",
       price: 1999,
       image:
-        "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500",
+        "https://lifeavedahealth.com/cdn/shop/files/Pure_himalayan_shilajit_resin_Life_Aveda.webp?v=1732611528",
       badge: "Best Seller",
       keyPoints: [
         "85+ Essential Minerals",

@@ -220,7 +220,381 @@
   filter: brightness(1.1) drop-shadow(0 25px 35px rgba(0, 0, 0, 0.2));
 }
 
+/* ---------- GRADIENT TEXT ---------- */
+.gradient-text {
+  background: linear-gradient(135deg, #2F6F4E, #66A182, #C89B3C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
 
+/* ---------- SHIMMER EFFECT ---------- */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 155, 60, 0.3),
+    transparent
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* ---------- SACRED SUN GLOW ---------- */
+@keyframes sacredGlow {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(200, 155, 60, 0.3),
+      0 0 40px rgba(200, 155, 60, 0.2),
+      inset 0 0 20px rgba(200, 155, 60, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px rgba(200, 155, 60, 0.5),
+      0 0 60px rgba(200, 155, 60, 0.3),
+      inset 0 0 30px rgba(200, 155, 60, 0.2);
+  }
+}
+
+.sacred-glow {
+  animation: sacredGlow 4s ease-in-out infinite;
+}
+
+/* ---------- MOUNTAIN SHADOW ---------- */
+.mountain-shadow {
+  box-shadow: 
+    0 10px 40px rgba(47, 111, 78, 0.15),
+    0 4px 12px rgba(47, 111, 78, 0.1),
+    inset 0 -2px 8px rgba(47, 111, 78, 0.05);
+}
+
+/* ---------- FADE UP ANIMATION ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.9s ease-out both;
+}
+
+/* ---------- PULSE ANIMATION ---------- */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(0.98);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+/* ---------- HIMALAYAN BORDER ---------- */
+.himalayan-border {
+  border: 2px solid transparent;
+  background: 
+    linear-gradient(white, white) padding-box,
+    linear-gradient(135deg, #2F6F4E, #C89B3C) border-box;
+  border-radius: 1rem;
+}
+
+/* ---------- AYURVEDIC SCROLL REVEAL ---------- */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- SMOOTH SCROLL ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- SELECTION STYLING ---------- */
+::selection {
+  background-color: rgba(47, 111, 78, 0.3);
+  color: #1a1a1a;
+}
+
+::-moz-selection {
+  background-color: rgba(47, 111, 78, 0.3);
+  color: #1a1a1a;
+}
+
+/* ---------- PERFORMANCE OPTIMIZATIONS ---------- */
+img {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* ---------- HOVER LIFT EFFECT ---------- */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(47, 111, 78, 0.15);
+}
+
+/* ---------- SACRED MANDALA BACKGROUND (OPTIONAL) ---------- */
+.mandala-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='80' fill='none' stroke='%232F6F4E' stroke-width='0.5' opacity='0.05'/%3E%3Ccircle cx='100' cy='100' r='60' fill='none' stroke='%23C89B3C' stroke-width='0.5' opacity='0.05'/%3E%3Ccircle cx='100' cy='100' r='40' fill='none' stroke='%232F6F4E' stroke-width='0.5' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 400px 400px;
+  background-position: center;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* ---------- RESPONSIVE OPTIMIZATIONS ---------- */
+@media (max-width: 768px) {
+  .mountain-divider {
+    height: 40px;
+  }
+  
+  .decorative-mountain {
+    display: none;
+  }
+  
+  .product-card-himalayan {
+    border-radius: 1rem;
+  }
+}
+
+/* ---------- ROTATING BADGE ---------- */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rotate-slow {
+  animation: rotate 20s linear infinite;
+}
+
+/* ---------- BREATHING ANIMATION ---------- */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+.breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* ---------- NATURE INSPIRED DIVIDER ---------- */
+.nature-divider {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(47, 111, 78, 0.3) 20%,
+    rgba(47, 111, 78, 0.5) 50%,
+    rgba(47, 111, 78, 0.3) 80%,
+    transparent
+  );
+  margin: 3rem 0;
+}
+
+/* ---------- AYURVEDIC BUTTON STYLE ---------- */
+.ayurvedic-btn {
+  background: linear-gradient(135deg, #2F6F4E, #3D8B63);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 
+    0 4px 12px rgba(47, 111, 78, 0.2),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ayurvedic-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.ayurvedic-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.ayurvedic-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 20px rgba(47, 111, 78, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- SACRED GEOMETRY PATTERN ---------- */
+.sacred-geometry {
+  background-image: 
+    linear-gradient(30deg, rgba(47, 111, 78, 0.02) 12%, transparent 12.5%, transparent 87%, rgba(47, 111, 78, 0.02) 87.5%, rgba(47, 111, 78, 0.02)),
+    linear-gradient(150deg, rgba(47, 111, 78, 0.02) 12%, transparent 12.5%, transparent 87%, rgba(47, 111, 78, 0.02) 87.5%, rgba(47, 111, 78, 0.02)),
+    linear-gradient(30deg, rgba(47, 111, 78, 0.02) 12%, transparent 12.5%, transparent 87%, rgba(47, 111, 78, 0.02) 87.5%, rgba(47, 111, 78, 0.02)),
+    linear-gradient(150deg, rgba(47, 111, 78, 0.02) 12%, transparent 12.5%, transparent 87%, rgba(47, 111, 78, 0.02) 87.5%, rgba(47, 111, 78, 0.02));
+  background-size: 80px 140px;
+  background-position: 0 0, 0 0, 40px 70px, 40px 70px;
+}
+
+/* ---------- LOADING SHIMMER ---------- */
+.loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    #F7F3E8 0%,
+    #EFE6D2 20%,
+    #F7F3E8 40%,
+    #F7F3E8 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerLoad 1.5s infinite;
+}
+
+@keyframes shimmerLoad {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ---------- TOOLTIP HIMALAYAN STYLE ---------- */
+[data-tooltip] {
+  position: relative;
+  cursor: help;
+}
+
+[data-tooltip]::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  padding: 0.5rem 1rem;
+  background: rgba(47, 111, 78, 0.95);
+  color: white;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 1000;
+}
+
+[data-tooltip]:hover::before {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-12px);
+}
+
+/* ---------- PRINT STYLES ---------- */
+@media print {
+  .himalayan-theme,
+  .himalayan-gradient,
+  .himalayan-snow {
+    background: white !important;
+  }
+  
+  .mountain-bg-pattern,
+  .floating-leaves,
+  .leaf-pattern,
+  .decorative-mountain {
+    display: none !important;
+  }
+}
+
+/* ---------- ACCESSIBILITY IMPROVEMENTS ---------- */
+.focus-visible:focus {
+  outline: 3px solid rgba(47, 111, 78, 0.5);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- DARK MODE SUPPORT (OPTIONAL) ---------- */
+@media (prefers-color-scheme: dark) {
+  .himalayan-theme {
+    background: linear-gradient(
+      180deg,
+      #1a2f23 0%,
+      #0f1f16 50%,
+      #0a1710 100%
+    );
+  }
+  
+  .ayurvedic-card {
+    background: linear-gradient(
+      135deg,
+      rgba(26, 47, 35, 0.95),
+      rgba(15, 31, 22, 0.85)
+    );
+    border-color: rgba(102, 161, 130, 0.2);
+  }
+  
+  .product-card-himalayan {
+    background: #1a2f23;
+    border-color: rgba(102, 161, 130, 0.2);
+  }
+}
 
 /* ===============================
    GALLERY SLIDER (MODERN)

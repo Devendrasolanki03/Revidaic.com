@@ -51,6 +51,7 @@ const Home = () => {
       image:
         "https://lifeavedahealth.com/cdn/shop/files/Pure_himalayan_shilajit_resin_Life_Aveda.webp?v=1732611528",
       badge: "Best Seller",
+      inStock: true, // ✅ IN STOCK
       keyPoints: [
         "85+ Essential Minerals",
         "Lab Certified Pure",
@@ -67,6 +68,7 @@ const Home = () => {
       image:
         "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=500",
       badge: "Premium",
+      inStock: true, // ✅ IN STOCK
       keyPoints: [
         "16,000+ Feet Altitude",
         "80% Fulvic Acid",
@@ -83,6 +85,7 @@ const Home = () => {
       image:
         "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500",
       badge: "Value Pack",
+      inStock: false, // ❌ OUT OF STOCK
       keyPoints: [
         "Best Value",
         "2-Month Supply",
@@ -145,12 +148,6 @@ const Home = () => {
       text: "Exceeded expectations! The purity is evident. Highly recommend for daily wellness.",
       rating: 5,
     },
-  ];
-  const galleryImages = [
-    "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=1600",
-    "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600",
-    "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=1600",
-    "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600",
   ];
 
   return (
@@ -229,63 +226,22 @@ const Home = () => {
       </section>
 
       {/* 🏔️ PRODUCTS SHOWCASE */}
-      <section className="py-32 himalayan-snow relative overflow-hidden">
-        {/* Decorative Mountains */}
-        <div className="decorative-mountain left"></div>
-        <div className="decorative-mountain right"></div>
-
-        <motion.div
-          className="container mx-auto px-4 relative z-10"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp} className="text-center mb-20">
-            <motion.div
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-3 rounded-full mb-6 shadow-xl"
-            >
-              <Sparkles className="w-5 h-5" />
-              <span className="font-semibold">Our Premium Collection</span>
-            </motion.div>
-            <h2 className="text-5xl md:text-6xl font-bold text-[#2F6F4E] mb-6">
-              Pure Himalayan Shilajit
-            </h2>
-            <p className="text-xl text-[#6B6B5E] max-w-2xl mx-auto">
-              Hand-purified from pristine altitudes, tested for purity and
-              potency
-            </p>
+      <div className="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
+        {products.map((product) => (
+          <motion.div
+            key={product.id}
+            variants={fadeUp}
+            whileHover={{ y: -12 }}
+            className="relative"
+          >
+            {/* ProductCard will decide:
+          - Buy button
+          - Out of Stock overlay
+          based on product.inStock */}
+            <ProductCard product={product} />
           </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
-            {products.map((product, index) => (
-              <motion.div
-                key={product.id}
-                variants={fadeUp}
-                whileHover={{ y: -12 }}
-                className="relative"
-              >
-                <ProductCard product={product} />
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Call to Action */}
-          <motion.div variants={fadeUp} className="text-center mt-16">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="bg-gradient-to-r from-amber-600 to-orange-600 text-white px-10 py-4 rounded-full font-bold text-lg shadow-2xl hover:shadow-3xl transition-all flex items-center gap-2 mx-auto"
-            >
-              <Sun className="w-5 h-5" />
-              Explore All Products
-            </motion.button>
-          </motion.div>
-        </motion.div>
-      </section>
+        ))}
+      </div>
 
       {/* 🌱 BENEFITS GRID */}
       <section className="relative py-32 ayurvedic-pattern overflow-hidden">
@@ -346,40 +302,6 @@ const Home = () => {
             ))}
           </div>
         </motion.div>
-      </section>
-      {/* 🖼️ GALLERY SLIDER */}
-      <section className="gallery-section">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="gallery-title">From the Himalayas</h2>
-          <p className="gallery-subtitle">
-            A glimpse of purity, nature, and ancient wellness
-          </p>
-        </motion.div>
-
-        <div className="gallery-slider">
-          <motion.div
-            className="gallery-track"
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{
-              repeat: Infinity,
-              repeatType: "loop",
-              duration: 30,
-              ease: "linear",
-            }}
-          >
-            {[...galleryImages, ...galleryImages].map((img, i) => (
-              <div className="gallery-image-wrapper" key={i}>
-                <img src={img} alt="Gallery" />
-              </div>
-            ))}
-          </motion.div>
-        </div>
       </section>
 
       {/* 🧘 TESTIMONIALS */}

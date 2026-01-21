@@ -5,10 +5,11 @@ import {
   useLocation,
 } from "react-router-dom";
 
+import ScrollToTop from "./components/ScrollToTop";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
-// Public Pages
+// Pages
 import Home from "./pages/Home";
 import Product from "./pages/Product";
 import Cart from "./pages/Cart";
@@ -24,31 +25,29 @@ import ReturnPolicy from "./pages/ReturnPolicy";
 import FAQ from "./pages/FAQ";
 import ContactUs from "./pages/ContactUs";
 
-// ✅ ADMIN PAGES (FIXED PATHS)
+// Admin
 import AdminLayout from "./admin/AdminLayout";
 import AdminDashboard from "./admin/AdminDashboard";
 import Orders from "./admin/Orders";
 import Reports from "./admin/Reports";
 
-/* ===================== ROUTE CONTENT ===================== */
+/* ===================== ROUTES ===================== */
 function AppRoutes() {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith("/admin");
 
   return (
     <div className="flex flex-col min-h-screen">
+      <ScrollToTop /> {/* ✅ GLOBAL SCROLL FIX */}
       {!isAdminRoute && <Header />}
-
       <main className="flex-grow">
         <Routes>
-          {/* Public Routes */}
           <Route path="/" element={<Home />} />
           <Route path="/product/:id" element={<Product />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/profile" element={<Profile />} />
 
-          {/* Info Pages */}
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/our-story" element={<OurStory />} />
           <Route path="/benefits" element={<Benefits />} />
@@ -59,7 +58,6 @@ function AppRoutes() {
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact-us" element={<ContactUs />} />
 
-          {/* Admin Routes */}
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
             <Route path="orders" element={<Orders />} />
@@ -67,7 +65,6 @@ function AppRoutes() {
           </Route>
         </Routes>
       </main>
-
       {!isAdminRoute && <Footer />}
     </div>
   );
@@ -76,7 +73,6 @@ function AppRoutes() {
 /* ===================== ROOT ===================== */
 function App() {
   return (
-    // ✅ THIS IS THE ONLY IMPORTANT CHANGE
     <Router basename="/Revidaic.com">
       <AppRoutes />
     </Router>

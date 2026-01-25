@@ -19,10 +19,14 @@ import AboutUs from "./pages/AboutUs";
 import OurStory from "./pages/OurStory";
 import Benefits from "./pages/Benefits";
 import LabReports from "./pages/LabReports";
-import CustomerCare from "./pages/CustomerCare";
+
 import ShippingPolicy from "./pages/ShippingPolicy";
-import ReturnPolicy from "./pages/ReturnPolicy";
-import FAQ from "./pages/FAQ";
+import ReturnRefund from "./pages/ReturnRefund";
+import Terms from "./pages/Terms";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+
+
+
 import ContactUs from "./pages/ContactUs";
 
 // Admin
@@ -52,10 +56,16 @@ function AppRoutes() {
           <Route path="/our-story" element={<OurStory />} />
           <Route path="/benefits" element={<Benefits />} />
           <Route path="/lab-reports" element={<LabReports />} />
-          <Route path="/customer-care" element={<CustomerCare />} />
-          <Route path="/shipping-policy" element={<ShippingPolicy />} />
-          <Route path="/return-policy" element={<ReturnPolicy />} />
-          <Route path="/faq" element={<FAQ />} />
+      
+        <Route path="/shipping-policy" element={<ShippingPolicy />} />
+<Route path="/return-refund-policy" element={<ReturnRefund />} />
+<Route path="/terms" element={<Terms />} />
+
+
+<Route path="/privacy-policy" element={<PrivacyPolicy />} />
+
+
+        
           <Route path="/contact-us" element={<ContactUs />} />
 
           <Route path="/admin" element={<AdminLayout />}>

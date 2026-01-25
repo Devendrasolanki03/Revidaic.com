@@ -2,14 +2,25 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    // If hash exists, scroll to that section
+    if (hash) {
+      const element = document.querySelector(hash);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+    }
+
+    // Default: scroll to top on route change
     window.scrollTo({
       top: 0,
+      left: 0,
       behavior: "smooth",
     });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 };

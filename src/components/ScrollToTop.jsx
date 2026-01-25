@@ -14,6 +14,7 @@ const ScrollToTop = () => {
       }
     }
 
+    
     // Default: scroll to top on route change
     window.scrollTo({
       top: 0,

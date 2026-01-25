@@ -1,6 +1,5 @@
 {
   "homepage": "https://devendrasolanki03.github.io/Revidaic.com",
-
   "name": "rivedic",
   "private": true,
   "version": "0.0.0",
@@ -12,12 +11,15 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@studio-freight/lenis": "^1.0.42",
     "axios": "^1.13.2",
     "framer-motion": "^12.27.1",
+    "gsap": "^3.14.2",
     "lucide-react": "^0.263.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.30.3",
+    "split-type": "^0.3.4",
     "zustand": "^4.5.7"
   },
   "devDependencies": {

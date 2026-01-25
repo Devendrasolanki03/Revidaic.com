@@ -1,18 +1,9 @@
 import { motion } from "framer-motion";
 
 const pageVariants = {
-  initial: {
-    opacity: 0,
-    y: 30,
-  },
-  animate: {
-    opacity: 1,
-    y: 0,
-  },
-  exit: {
-    opacity: 0,
-    y: -20,
-  },
+  initial: { opacity: 0, filter: "blur(10px)" },
+  animate: { opacity: 1, filter: "blur(0px)" },
+  exit: { opacity: 0, filter: "blur(10px)" },
 };
 
 const AnimatedPage = ({ children }) => {
@@ -22,7 +13,7 @@ const AnimatedPage = ({ children }) => {
       initial="initial"
       animate="animate"
       exit="exit"
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
     >
       {children}
     </motion.div>

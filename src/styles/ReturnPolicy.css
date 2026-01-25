@@ -1,0 +1,118 @@
+/* ===============================
+   Return Policy - Minimal Off White
+   =============================== */
+
+.return-policy {
+    background: #edeadf;
+    /* soft off-white */
+    min-height: 100vh;
+    padding: 60px 0;
+}
+
+/* Container */
+.return-policy__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    font-family: "Inter", Arial, sans-serif;
+    color: #222;
+    line-height: 1.7;
+}
+
+/* Page Title */
+.return-policy__title {
+    font-size: 36px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #111;
+}
+
+/* Card Section */
+.return-policy__card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    border: 1px solid #e5e5e5;
+    transition: box-shadow 0.2s ease;
+}
+
+/* Subtle Hover */
+.return-policy__card:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* Headings */
+.return-policy__heading {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #1c1c1c;
+}
+
+/* Sub Headings */
+.return-policy__subheading {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+/* Text */
+.return-policy__text {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+/* Lists */
+.return-policy__list {
+    margin-left: 18px;
+    margin-bottom: 12px;
+}
+
+.return-policy__list li {
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+/* Alert Box (Minimal) */
+.return-policy__alert {
+    background: #faf9f7;
+    border-left: 4px solid #999;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-weight: 500;
+    color: #333;
+    border-radius: 6px;
+}
+
+/* Contact Card */
+.return-policy__contact {
+    background: #fcfcfb;
+    border: 1px solid #eaeaea;
+}
+
+/* Important Heading */
+.return-policy__important {
+    color: #111;
+    font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .return-policy__title {
+        font-size: 24px;
+    }
+
+    .return-policy__card {
+        padding: 16px;
+    }
+
+    .return-policy__heading {
+        font-size: 18px;
+    }
+}
